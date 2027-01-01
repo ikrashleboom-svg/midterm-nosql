@@ -1,0 +1,13 @@
+{
+  "name": "food-delivery-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Command-line client of the food delivery database",
+  "main": "index.js",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "dependencies": {
+    "mongodb": "^7.10.1"
+  }
+}

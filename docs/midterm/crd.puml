@@ -1,0 +1,85 @@
+@startuml crd
+hide circle
+hide methods
+skinparam linetype ortho
+skinparam nodesep 90
+skinparam ranksep 70
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam class {
+  BackgroundColor white
+  HeaderBackgroundColor #E8EEF7
+  BorderColor #333333
+  ArrowColor #333333
+}
+
+class restaurants {
+  {field} _id: ObjectId
+  {field} name: string
+  {field} cuisine: [ string ] (1–5)
+  {field} district: enum
+  {field} address: { street, city }
+  {field} <b>hours: { open, close }</b>
+  {field} isOpen: bool
+  {field} stats: { <b>ratingSum</b>, ratingCount,
+  {field} ratingAvg, completedOrders }
+  ..
+  {field} <i>Pattern: Computed (stats)</i>
+}
+
+class menu_items {
+  {field} _id: ObjectId
+  {field} restaurantId: ObjectId (ref)
+  {field} name: string
+  {field} category: enum
+  {field} <b>description: string (optional)</b>
+  {field} priceKzt: number
+  {field} weightG: number (optional)
+  {field} isAvailable: bool
+  {field} updatedAt: date
+}
+
+class orders {
+  {field} _id: ObjectId
+  {field} customerId: ObjectId (ref)
+  {field} restaurant: { _id, name }
+  {field} courier: { _id, fullName, phone } or null
+  {field} status: enum
+  {field} items: [ { itemId, name, unitPriceKzt, qty } ] (1–15)
+  {field} totalKzt: number
+  {field} deliveryAddress: { street, apt, city }
+  {field} <b>paymentType: card | cash</b>
+  {field} statusHistory: [ { status, at } ] (1–6)
+  {field} <b>rating: 1–5 (optional)</b>
+  {field} createdAt: date
+  ..
+  {field} <i>Patterns: Extended Reference (restaurant, courier),</i>
+  {field} <i>snapshot (items, deliveryAddress)</i>
+}
+
+class customers {
+  {field} _id: ObjectId
+  {field} fullName: string
+  {field} phone: string (unique)
+  {field} email: string (optional)
+  {field} addresses: [ { label, street,
+  {field} apt, city } ] (1–5)
+}
+
+class couriers {
+  {field} _id: ObjectId
+  {field} fullName: string
+  {field} phone: string (unique)
+  {field} vehicleType: enum
+  {field} status: enum
+  {field} currentZone: enum
+}
+
+menu_items -right-> restaurants :   N:1 ref  \n  restaurantId  
+orders -up-> restaurants :   N:1 extended ref  \n  restaurant._id  
+orders -up-> menu_items :   N:M snapshot  \n  items.itemId  
+orders -down-> customers :   N:1 ref  \n  customerId  
+orders -down-> couriers :   N:1 extended ref  \n  courier._id  
+
+caption Arrows run from the referencing to the referenced collection. Fields in bold are new since Assignment 3.
+@enduml

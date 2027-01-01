@@ -1,0 +1,40 @@
+@startuml sequence_restaurant_page
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequence {
+  ParticipantBackgroundColor #E8EEF7
+  ParticipantBorderColor #333333
+  LifeLineBorderColor #666666
+  ArrowColor #333333
+}
+skinparam databaseBackgroundColor #E8EEF7
+skinparam noteBackgroundColor white
+autonumber
+
+actor Customer
+participant "Application\n(Node.js)" as App
+database "MongoDB" as DB
+
+Customer -> App : open the restaurant page
+activate App
+App -> DB : restaurants.findOne({ _id: restaurantId },\n{ name, cuisine, address, hours, isOpen, "stats.ratingAvg" })
+activate DB
+DB --> App : restaurant with its stored rating
+deactivate DB
+
+alt restaurant not found
+  App --> Customer : "Restaurant not found"
+else restaurant found
+  App -> DB : menu_items.find({ restaurantId, isAvailable: true },\n{ name, category, priceKzt, weightG })\n.sort({ category: 1, name: 1 })
+  activate DB
+  DB --> App : available dishes
+  deactivate DB
+  App --> Customer : restaurant page: name, rating, hours and menu
+end
+deactivate App
+
+note over App, DB
+  Two calls and no $lookup. The menu is a separate collection, so that
+  a price change (op. 7) does not rewrite the restaurant document.
+end note
+@enduml

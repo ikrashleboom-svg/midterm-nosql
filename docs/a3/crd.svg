@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="535" viewBox="0 0 1140 535">
+  <rect width="1140" height="535" fill="#ffffff"/>
+  <rect x="12" y="12" width="1116" height="511" fill="none" stroke="#000000" stroke-width="2"/>
+
+  <defs>
+    <marker id="bw-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#000000"/>
+    </marker>
+  </defs>
+
+  <!-- restaurants -->
+  <rect x="42" y="48" width="250" height="155" rx="6" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
+  <line x1="42" y1="84" x2="292" y2="84" stroke="#000000" stroke-width="2.5"/>
+  <text x="167" y="71" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#000000">restaurants</text>
+  <text x="54" y="104" font-family="Arial, sans-serif" font-size="13.5" fill="#000000">_id, name, cuisine, district</text>
+  <text x="54" y="124" font-family="Arial, sans-serif" font-size="13.5" fill="#000000">address { embedded }, isOpen</text>
+  <text x="54" y="144" font-family="Arial, sans-serif" font-size="13.5" fill="#000000">stats: { ratingAvg, ordersCount }</text>
+  <text x="54" y="196" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#000000">Pattern: Computed</text>
+
+  <!-- menu_items -->
+  <rect x="435" y="48" width="255" height="155" rx="6" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
+  <line x1="435" y1="84" x2="690" y2="84" stroke="#000000" stroke-width="2.5"/>
+  <text x="562" y="71" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#000000">menu_items</text>
+  <text x="447" y="104" font-family="Arial, sans-serif" font-size="13.5" fill="#000000">_id, restaurantId (ref)</text>
+  <text x="447" y="124" font-family="Arial, sans-serif" font-size="13.5" fill="#000000">name, category, price,</text>
+  <text x="447" y="144" font-family="Arial, sans-serif" font-size="13.5" fill="#000000">weightG, isAvailable,</text>
+  <text x="447" y="164" font-family="Arial, sans-serif" font-size="13.5" fill="#000000">updatedAt</text>
+
+  <!-- customers -->
+  <rect x="845" y="48" width="250" height="155" rx="6" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
+  <line x1="845" y1="84" x2="1095" y2="84" stroke="#000000" stroke-width="2.5"/>
+  <text x="970" y="71" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#000000">customers</text>
+  <text x="857" y="104" font-family="Arial, sans-serif" font-size="13.5" fill="#000000">_id, fullName, phone,</text>
+  <text x="857" y="124" font-family="Arial, sans-serif" font-size="13.5" fill="#000000">email</text>
+  <text x="857" y="144" font-family="Arial, sans-serif" font-size="13.5" fill="#000000">addresses: [ { label,</text>
+  <text x="857" y="164" font-family="Arial, sans-serif" font-size="13.5" fill="#000000">street, apt, city } ] (max 5)</text>
+
+  <!-- orders -->
+  <rect x="435" y="232" width="255" height="175" rx="6" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
+  <line x1="435" y1="268" x2="690" y2="268" stroke="#000000" stroke-width="2.5"/>
+  <text x="562" y="255" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#000000">orders</text>
+  <text x="447" y="288" font-family="Arial, sans-serif" font-size="13.5" fill="#000000">_id, customerId (ref), status</text>
+  <text x="447" y="308" font-family="Arial, sans-serif" font-size="13.5" fill="#000000">restaurant: { _id, name }</text>
+  <text x="447" y="328" font-family="Arial, sans-serif" font-size="13.5" fill="#000000">courier: { _id, fullName, phone }</text>
+  <text x="447" y="348" font-family="Arial, sans-serif" font-size="13.5" fill="#000000">items: [ { itemId, name, price, qty } ]</text>
+  <text x="447" y="424" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#000000">Pattern: Extended Ref + Snapshot</text>
+
+  <!-- couriers -->
+  <rect x="845" y="252" width="250" height="155" rx="6" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
+  <line x1="845" y1="288" x2="1095" y2="288" stroke="#000000" stroke-width="2.5"/>
+  <text x="970" y="275" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#000000">couriers</text>
+  <text x="857" y="308" font-family="Arial, sans-serif" font-size="13.5" fill="#000000">_id, fullName,</text>
+  <text x="857" y="328" font-family="Arial, sans-serif" font-size="13.5" fill="#000000">phone</text>
+  <text x="857" y="348" font-family="Arial, sans-serif" font-size="13.5" fill="#000000">vehicleType, status</text>
+  <text x="857" y="368" font-family="Arial, sans-serif" font-size="13.5" fill="#000000">currentZone, rating</text>
+
+  <!-- Arrows -->
+  <!-- menu_items -> restaurants -->
+  <line x1="435" y1="125" x2="296" y2="125" stroke="#000000" stroke-width="2" marker-end="url(#bw-arrow)"/>
+  <text x="335" y="114" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#000000">N:1 ref</text>
+
+  <!-- orders -> restaurants -->
+  <line x1="435" y1="285" x2="295" y2="205" stroke="#000000" stroke-width="2" marker-end="url(#bw-arrow)"/>
+  <text x="235" y="268" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#000000">N:1 ext. ref</text>
+
+  <!-- orders -> customers -->
+  <line x1="690" y1="285" x2="841" y2="175" stroke="#000000" stroke-width="2" marker-end="url(#bw-arrow)"/>
+  <text x="728" y="238" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#000000">N:1 ref</text>
+
+  <!-- orders -> couriers -->
+  <line x1="690" y1="335" x2="841" y2="335" stroke="#000000" stroke-width="2" marker-end="url(#bw-arrow)"/>
+  <text x="718" y="324" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#000000">N:1 ext. ref</text>
+
+  <!-- Caption -->
+  <text x="570" y="468" font-family="Arial, sans-serif" font-size="18.5" font-weight="bold" text-anchor="middle" fill="#000000">Figure 2. MongoDB Collection Relationship Diagram (5 collections). Arrows run from referencing to referenced</text>
+  <text x="570" y="492" font-family="Arial, sans-serif" font-size="18.5" font-weight="bold" text-anchor="middle" fill="#000000">collections.</text>
+</svg>

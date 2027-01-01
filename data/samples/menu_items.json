@@ -1,0 +1,17 @@
+{
+  "_id": {
+    "$oid": "6a026d80000200000000007d"
+  },
+  "restaurantId": {
+    "$oid": "69f53e800001000000000006"
+  },
+  "name": "Kharcho",
+  "category": "Starters",
+  "description": "Kharcho from our starters menu",
+  "priceKzt": 2300,
+  "weightG": 400,
+  "isAvailable": true,
+  "updatedAt": {
+    "$date": "2026-06-18T00:00:00.000Z"
+  }
+}

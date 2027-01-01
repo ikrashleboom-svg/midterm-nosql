@@ -1,0 +1,22 @@
+{
+  "_id": {
+    "$oid": "6a1ccb800003000000000088"
+  },
+  "fullName": "Aruzhan Li",
+  "phone": "+77012069065",
+  "email": "aruzhan.li136@example.com",
+  "addresses": [
+    {
+      "label": "Home",
+      "street": "Respublika Ave 79",
+      "apt": "10",
+      "city": "Astana"
+    },
+    {
+      "label": "Work",
+      "street": "Turan Ave 76",
+      "apt": "138",
+      "city": "Astana"
+    }
+  ]
+}

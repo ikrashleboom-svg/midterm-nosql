@@ -1,0 +1,10 @@
+{
+  "_id": {
+    "$oid": "6a0f9c800004000000000020"
+  },
+  "fullName": "Saule Tulegen",
+  "phone": "+77021245489",
+  "vehicleType": "scooter",
+  "status": "busy",
+  "currentZone": "Almaty"
+}

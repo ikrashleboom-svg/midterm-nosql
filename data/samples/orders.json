@@ -1,0 +1,68 @@
+{
+  "_id": {
+    "$oid": "6b36601b0005000000000bad"
+  },
+  "customerId": {
+    "$oid": "6a1ccb800003000000000088"
+  },
+  "restaurant": {
+    "_id": {
+      "$oid": "69f53e800001000000000006"
+    },
+    "name": "Little Tiflis"
+  },
+  "courier": {
+    "_id": {
+      "$oid": "6a0f9c800004000000000020"
+    },
+    "fullName": "Saule Tulegen",
+    "phone": "+77021245489"
+  },
+  "status": "on_the_way",
+  "items": [
+    {
+      "itemId": {
+        "$oid": "6a026d80000200000000007d"
+      },
+      "name": "Kharcho",
+      "unitPriceKzt": 2300,
+      "qty": 4
+    }
+  ],
+  "totalKzt": 9200,
+  "deliveryAddress": {
+    "street": "Respublika Ave 79",
+    "apt": "10",
+    "city": "Astana"
+  },
+  "paymentType": "card",
+  "statusHistory": [
+    {
+      "status": "pending",
+      "at": {
+        "$date": "2026-12-31T14:00:59.000Z"
+      }
+    },
+    {
+      "status": "confirmed",
+      "at": {
+        "$date": "2026-12-31T14:01:59.000Z"
+      }
+    },
+    {
+      "status": "preparing",
+      "at": {
+        "$date": "2026-12-31T14:04:59.000Z"
+      }
+    },
+    {
+      "status": "on_the_way",
+      "at": {
+        "$date": "2026-12-31T14:20:59.000Z"
+      }
+    }
+  ],
+  "createdAt": {
+    "$date": "2026-12-31T14:00:59.000Z"
+  }
+}

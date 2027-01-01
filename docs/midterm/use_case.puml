@@ -1,0 +1,54 @@
+@startuml use_case
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #E8EEF7
+  BorderColor #333333
+  ArrowColor #333333
+}
+skinparam actorBackgroundColor white
+skinparam actorBorderColor #333333
+
+actor Customer
+actor "Restaurant\nmanager" as Manager
+actor Courier
+
+rectangle "Food Delivery Platform" {
+  usecase "Search restaurants (op. 6)" as U6
+  usecase "Browse a restaurant page (op. 1)" as U1
+  usecase "Place an order (op. 2)" as U2
+  usecase "Track an active order (op. 3)" as U3
+  usecase "View order history (op. 5)" as U5
+  usecase "Rate a delivered order (op. 9)" as U9
+  usecase "Update order status (op. 4)" as U4
+  usecase "Take an order for delivery (op. 4)" as U4b
+  usecase "Update menu items (op. 7)" as U7
+  usecase "Remove a dish (op. 11)" as U11
+  usecase "View daily revenue (op. 8)" as U8
+  usecase "Rename the restaurant (op. 10)" as U10
+}
+
+' two columns: customer on the left, manager and courier on the right
+U6 -[hidden]- U10
+U1 -[hidden]- U8
+U2 -[hidden]- U11
+U3 -[hidden]- U7
+U5 -[hidden]- U4
+U9 -[hidden]- U4b
+
+Customer -- U6
+Customer -- U1
+Customer -- U2
+Customer -- U3
+Customer -- U5
+Customer -- U9
+U4b -- Courier
+U4 -- Courier
+U4 -- Manager
+U7 -- Manager
+U11 -- Manager
+U8 -- Manager
+U10 -- Manager
+@enduml

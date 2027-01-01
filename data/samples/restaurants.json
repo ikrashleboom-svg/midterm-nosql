@@ -1,0 +1,25 @@
+{
+  "_id": {
+    "$oid": "69f53e800001000000000006"
+  },
+  "name": "Little Tiflis",
+  "cuisine": [
+    "Georgian"
+  ],
+  "district": "Almaty",
+  "address": {
+    "street": "Kabanbay Batyr Ave 87",
+    "city": "Astana"
+  },
+  "hours": {
+    "open": "09:00",
+    "close": "22:00"
+  },
+  "isOpen": true,
+  "stats": {
+    "ratingSum": 172,
+    "ratingCount": 44,
+    "ratingAvg": 3.91,
+    "completedOrders": 101
+  }
+}
